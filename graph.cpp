@@ -17,65 +17,65 @@ void printGraph(const Graph& graph);
 // 释放动态边结点并恢复空图，使用结束后必须调用。
 void clearGraph(Graph& graph);
 
-int main() {
-    Graph graph;
-    std::string error;
-    // 1. 准备人物资料，不再手动操作 vertices 和 personCount。
-Person zhen;
-zhen.id = 10;
-zhen.name = "甄嬛";
-zhen.alias = "嬛嬛、熹贵妃";
+// int main() {
+//     Graph graph;
+//     std::string error;
+//     // 1. 准备人物资料，不再手动操作 vertices 和 personCount。
+// Person zhen;
+// zhen.id = 10;
+// zhen.name = "甄嬛";
+// zhen.alias = "嬛嬛、熹贵妃";
 
-Person mei;
-mei.id = 20;
-mei.name = "沈眉庄";
+// Person mei;
+// mei.id = 20;
+// mei.name = "沈眉庄";
 
-Person father;
-father.id = 30;
-father.name = "甄远道";
+// Person father;
+// father.id = 30;
+// father.name = "甄远道";
 
-// 每个函数会返回是否成功；error 保存失败原因。
-if (!addPerson(graph, zhen, error) ||
-    !addPerson(graph, mei, error) ||
-    !addPerson(graph, father, error)) {
-    std::cout << "添加人物失败：" << error << std::endl;
-    clearGraph(graph);
-    return 1;
-}
+// // 每个函数会返回是否成功；error 保存失败原因。
+// if (!addPerson(graph, zhen, error) ||
+//     !addPerson(graph, mei, error) ||
+//     !addPerson(graph, father, error)) {
+//     std::cout << "添加人物失败：" << error << std::endl;
+//     clearGraph(graph);
+//     return 1;
+// }
     
-    // 第二部分：准备两条逻辑关系。
-    Relation friendship;
-    friendship.id = 101;
-    friendship.personAId = 10;
-    friendship.personBId = 20;
-    friendship.type = ALLIANCE;
-    friendship.labelAB = "至交好友";
-    friendship.labelBA = "至交好友";
-    friendship.story = "甄嬛与沈眉庄自幼相识，入宫后相互扶持。";
+//     // 第二部分：准备两条逻辑关系。
+//     Relation friendship;
+//     friendship.id = 101;
+//     friendship.personAId = 10;
+//     friendship.personBId = 20;
+//     friendship.type = ALLIANCE;
+//     friendship.labelAB = "至交好友";
+//     friendship.labelBA = "至交好友";
+//     friendship.story = "甄嬛与沈眉庄自幼相识，入宫后相互扶持。";
 
-    Relation family;
-    family.id = 102;
-    family.personAId = 30;
-    family.personBId = 10;
-    family.type = FAMILY;
-    family.labelAB = "女儿"; // 甄远道看甄嬛：女儿。
-    family.labelBA = "父亲"; // 甄嬛看甄远道：父亲。
-    family.story = "甄远道是甄嬛的生父。";
+//     Relation family;
+//     family.id = 102;
+//     family.personAId = 30;
+//     family.personBId = 10;
+//     family.type = FAMILY;
+//     family.labelAB = "女儿"; // 甄远道看甄嬛：女儿。
+//     family.labelBA = "父亲"; // 甄嬛看甄远道：父亲。
+//     family.story = "甄远道是甄嬛的生父。";
 
-    // 3. 一次调用就会建立双方的边结点，不再手动连接 next。
-if (!addRelation(graph, friendship, error) ||
-    !addRelation(graph, family, error)) {
-    std::cout << "添加关系失败：" << error << std::endl;
-    clearGraph(graph);
-    return 1;
-}
+//     // 3. 一次调用就会建立双方的边结点，不再手动连接 next。
+// if (!addRelation(graph, friendship, error) ||
+//     !addRelation(graph, family, error)) {
+//     std::cout << "添加关系失败：" << error << std::endl;
+//     clearGraph(graph);
+//     return 1;
+// }
 
-printGraph(graph);
+// printGraph(graph);
 
-// 4. new 创建的边结点必须释放。
-clearGraph(graph);
-return 0;
-}
+// // 4. new 创建的边结点必须释放。
+// clearGraph(graph);
+// return 0;
+// }
 
 
 //封装函数
